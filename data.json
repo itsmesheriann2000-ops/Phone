@@ -1,0 +1,38 @@
+{
+  "user": {
+    "name": "Bro User",
+    "email": "Apple ID, iCloud+",
+    "ios": "iOS 18.2",
+    "wifi": "Terrenova_WiFi"
+  },
+  "weather": "🌤️ 28° Bato",
+  "trending": "Terrenova loop breaks internet in Bato, Philippines 😂",
+  "apps": [
+    { "id": "msgApp", "name": "Messages", "icon": "💬", "color": "#34c759", "badge": 3 },
+    { "id": "calcApp", "name": "Calculator", "icon": "🧮", "color": "#1c1c1e" },
+    { "id": "notesApp", "name": "Notes", "icon": "📝", "color": "#ffffff" },
+    { "id": "musicApp", "name": "Music", "icon": "🎵", "color": "#fc3c44" },
+    { "id": "cameraApp", "name": "Camera", "icon": "📷", "color": "#eeeeee" },
+    { "id": "photosApp", "name": "Photos", "icon": "🌅", "color": "#ffffff" },
+    { "id": "settingsApp", "name": "Settings", "icon": "⚙️", "color": "#8e8e93" },
+    { "id": "safariApp", "name": "Safari", "icon": "🧭", "color": "#ffffff" }
+  ],
+  "messages": [
+    { "from": "other", "text": "Bro Terrenova, so far away..." },
+    { "from": "me", "text": "HAHAHA loop na naman tayo 😂" },
+    { "from": "other", "text": "Bro this is a loop" }
+  ],
+  "music": [
+    { "title": "So Far Away", "artist": "Terrenova" },
+    { "title": "Loop Song", "artist": "Bro Edition" },
+    { "title": "Sunset Vibes", "artist": "Bato Mix" }
+  ],
+  "photos": [
+    "https://images.unsplash.com/photo-1507525428034-b723cf961d3e?w=400",
+    "https://images.unsplash.com/photo-1495616811223-4d98c6e9c869?w=400",
+    "https://images.unsplash.com/photo-1470252649378-9c29740c9fa8?w=400",
+    "https://images.unsplash.com/photo-1502139214982-d0ad755818d8?w=400",
+    "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?w=400",
+    "https://images.unsplash.com/photo-1519681393784-d120267933ba?w=400"
+  ]
+}

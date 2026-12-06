@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>iOS 18 - iPhone</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="iphone">
+  <div class="island" id="island" onclick="toggleIsland()">
+    <div class="dot"></div>
+    <div class="island-content">🎵 <b id="islandSong">Terrenova - So Far Away</b><br><span>Playing • iOS 18 Music</span></div>
+  </div>
+  <div class="status" id="statusBar"><span id="clock">9:41</span><span>📶 📡 🔋 82%</span></div>
+
+  <!-- LOCK -->
+  <div id="lockScreen" class="screen active">
+    <div class="wallpaper"></div>
+    <div class="lock-date" id="lockDate">Saturday, December 6</div>
+    <div class="lock-time" id="lockClock">9:41</div>
+    <div class="widgets">
+      <div class="widget" id="weatherWidget">🌤️ 28° Bato</div>
+      <div class="widget">🔋 82%</div>
+      <div class="widget">📅 No Events</div>
+    </div>
+    <div class="lock-btns">
+      <button class="circle-btn" onclick="openApp('cameraApp')">🔦</button>
+      <button class="circle-btn" onclick="openApp('cameraApp')">📷</button>
+    </div>
+    <p class="swipe" onclick="unlock()">Swipe up to open ↑</p>
+  </div>
+
+  <!-- HOME -->
+  <div id="homeScreen" class="screen">
+    <div class="wallpaper wallpaper2"></div>
+    <p class="page-label">iOS 18 • Terrenova Edition</p>
+    <div class="apps-grid" id="appsGrid"></div>
+    <div class="search-pill" onclick="toggleTint()">🔍 Search • Tap to Tint Icons</div>
+    <div class="dock">
+      <div class="app" onclick="openApp('msgApp')"><div class="app-icon" style="background:#34c759">📞</div></div>
+      <div class="app" onclick="openApp('safariApp')"><div class="app-icon" style="background:#007aff">🌐</div></div>
+      <div class="app" onclick="openApp('musicApp')"><div class="app-icon" style="background:#fc3c44">🎵</div></div>
+      <div class="app" onclick="openApp('settingsApp')"><div class="app-icon" style="background:#8e8e93">⚙️</div></div>
+    </div>
+  </div>
+
+  <!-- CONTROL CENTER -->
+  <div id="controlCenter" class="screen">
+    <h2>Control Center</h2>
+    <div class="cc-grid">
+      <div class="cc-card active" onclick="toggleDark()"><h4>🌙 Dark Mode</h4><p id="darkLabel">On / Off</p></div>
+      <div class="cc-card"><h4>✈️ Airplane</h4><p>Off</p></div>
+      <div class="cc-card"><h4>📶 Wi-Fi</h4><p id="wifiName">Terrenova_WiFi</p></div>
+      <div class="cc-card"><h4>🔵 Bluetooth</h4><p>On</p></div>
+    </div>
+    <div class="cc-sliders">
+      <div class="slider"><span>☀️</span><div class="slider-fill"></div></div>
+      <div class="slider dark"><span>🔊</span><div class="slider-fill" style="height:40%"></div></div>
+      <div class="slider"><span>🎵</span><div class="song-mini">Terrenova<br>So Far Away</div></div>
+    </div>
+    <button class="closeBtn" onclick="goHome()">Close</button>
+  </div>
+
+  <!-- MESSAGES -->
+  <div id="msgApp" class="screen app-page">
+    <div class="top-bar"><button class="back" onclick="goHome()">‹ Home</button><b>Bro</b><span>📹</span></div>
+    <div id="chat"></div>
+    <div class="msg-input-row"><input id="msgInput" placeholder="iMessage"><button onclick="sendMsg()" class="sendBtn">↑</button></div>
+  </div>
+
+  <!-- CALCULATOR -->
+  <div id="calcApp" class="screen app-page dark-page">
+    <div class="top-bar"><button class="back" onclick="goHome()">‹ Home</button><span onclick="toggleCalcMode()" style="color:#ff9f0a">🧮 ⇄</span></div>
+    <div class="calc-display" id="calcDisplay">0</div>
+    <div class="calc">
+      <button class="gray" onclick="calcPress('C')">AC</button><button class="gray" onclick="calcPress('+/-')">+/-</button><button class="gray" onclick="calcPress('%')">%</button><button class="orange" onclick="calcPress('/')">÷</button>
+      <button onclick="calcPress('7')">7</button><button onclick="calcPress('8')">8</button><button onclick="calcPress('9')">9</button><button class="orange" onclick="calcPress('*')">×</button>
+      <button onclick="calcPress('4')">4</button><button onclick="calcPress('5')">5</button><button onclick="calcPress('6')">6</button><button class="orange" onclick="calcPress('-')">−</button>
+      <button onclick="calcPress('1')">1</button><button onclick="calcPress('2')">2</button><button onclick="calcPress('3')">3</button><button class="orange" onclick="calcPress('+')">+</button>
+      <button onclick="calcPress('0')" class="zero">0</button><button onclick="calcPress('.')">.</button><button class="orange" onclick="calcPress('=')">=</button>
+    </div>
+  </div>
+
+  <!-- NOTES -->
+  <div id="notesApp" class="screen app-page">
+    <div class="top-bar"><button class="back" onclick="goHome()">‹ Home</button><b>Notes</b><span>•••</span></div>
+    <div class="card"><h3>Terrenova Loop 🔁</h3><p class="muted">Don't forget lyrics...</p></div>
+    <textarea id="noteText" rows="8" placeholder="Type your note..."></textarea>
+    <button onclick="saveNote()" class="saveBtn">Save Note (PHP + JSON)</button>
+    <p id="saveMsg"></p>
+    <div class="card" id="phpNotesBox">Loading notes from PHP...</div>
+  </div>
+
+  <!-- MUSIC -->
+  <div id="musicApp" class="screen app-page">
+    <div class="top-bar"><button class="back" onclick="goHome()">‹ Home</button><b>Music</b><span>🔍</span></div>
+    <div class="music-card"><div class="art">🌅</div><h2 id="musicTitle">Terrenova</h2><p id="musicArtist">So Far Away</p><div class="progress"><div></div></div><div class="controls"><span>⏮️</span><span onclick="playMusic()" class="play-big">▶️</span><span>⏭️</span></div><p id="nowPlaying" class="now-playing">Tap Play • Dynamic Island will expand!</p></div>
+    <div id="musicList"></div>
+  </div>
+
+  <!-- CAMERA -->
+  <div id="cameraApp" class="screen app-page dark-page">
+    <div class="top-bar"><button class="back" onclick="goHome()">‹ Home</button><b>Camera</b><span>⚡</span></div>
+    <video id="video" autoplay playsinline></video>
+    <div class="cam-modes"><span>VIDEO</span><b>PHOTO</b><span>PANO</span></div>
+    <div class="cam-center"><button onclick="startCamera()" class="shutter">📷</button><p onclick="startCamera()">Tap to Open Camera</p></div>
+  </div>
+
+  <!-- PHOTOS -->
+  <div id="photosApp" class="screen app-page">
+    <div class="top-bar"><button class="back" onclick="goHome()">‹ Home</button><b>Photos</b><span>Select</span></div>
+    <div class="photos-grid" id="photosGrid"></div>
+  </div>
+
+  <!-- SAFARI -->
+  <div id="safariApp" class="screen app-page">
+    <div class="top-bar"><button class="back" onclick="goHome()">‹ Home</button><b>Safari</b><span>🔖</span></div>
+    <input value="🔍 Terrenova so far away" readonly onclick="alert('Searching Terrenova... 🔁')">
+    <div class="card"><h3>🌐 Favorites</h3><p>🍎 Apple • 🎵 TikTok • 📺 YouTube</p></div>
+    <div class="card"><h3>🔥 Trending</h3><p id="trendingText">Loading...</p></div>
+  </div>
+
+  <!-- SETTINGS -->
+  <div id="settingsApp" class="screen app-page">
+    <div class="top-bar"><button class="back" onclick="goHome()">‹ Home</button><b>Settings</b><span>🔍</span></div>
+    <div class="card"><b id="userName">👤 Bro User</b><p class="muted" id="userEmail">Apple ID, iCloud+</p></div>
+    <div class="card">✈️ Airplane Mode <div class="toggle off" onclick="this.classList.toggle('off')"></div></div>
+    <div class="card">📶 Wi-Fi <span class="right" id="settingsWifi">Terrenova_WiFi ›</span></div>
+    <div class="card">🌙 Dark Mode <div class="toggle" onclick="toggleDark()"></div></div>
+    <div class="card">🎨 Tint Icons <button onclick="toggleTint()" class="miniBtn">Tint</button></div>
+    <div class="card">🔋 Battery <span class="right">82%</span></div>
+    <div class="card">ℹ️ About <span class="right" id="iosVersion">iOS 18.2 ›</span></div>
+  </div>
+
+  <div class="home-bar" id="homeBar" onclick="goHome()"></div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
